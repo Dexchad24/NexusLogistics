@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Freight — Global Logistics</title>
+  <meta name="description" content="Global logistics website for air, ocean, road, warehousing, customs, and industrial freight solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=+Inter:wght@400;500;600;700;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#07111f;
+      --bg-2:#0d1b2d;
+      --card:rgba(255,255,255,0.06);
+      --card-2:rgba(255,255,255,0.08);
+      --line:rgba(255,255,255,0.12);
+      --text:#ecf3ff;
+      --muted:#a4b2c8;
+      --accent:#ff7a1a;
+      --accent-2:#ffd166;
+      --ok:#76e4b3;
+      --shadow:0 18px 60px rgba(0,0,0,.35);
+      --radius:28px;
+      --max:1280px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,122,26,.12), transparent 28%),
+        radial-gradient(circle at 80% 20%, rgba(255,209,102,.10), transparent 24%),
+        linear-gradient(180deg,#06101d 0%, #081221 30%, #0b1627 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(calc(100% - 24px), var(--max));margin:0 auto}
+    .pill{
+      display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);
+      border-radius:999px;background:rgba(255,255,255,.05);backdrop-filter:blur(10px);
+      font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#d9e5f8;
+    }
+    .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 18px rgba(255,122,26,.7)}
+
+    .site-header{
+      position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(255,255,255,.08);
+      background:rgba(7,17,31,.72);backdrop-filter:blur(18px);
+    }
+    .nav{
+      min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.02em}
+    .brand-mark{
+      width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--accent),#ff9c4a 55%, var(--accent-2));
+      color:#081221;box-shadow:0 12px 28px rgba(255,122,26,.35)
+    }
+    .brand span{font-size:1.08rem}
+    .brand small{color:var(--muted);display:block;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    .nav-links{display:flex;align-items:center;gap:28px;list-style:none;color:#d7e2f2}
+    .nav-links a{font-size:.95rem;color:#dbe6f7cc}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 20px;border-radius:16px;
+      border:1px solid var(--line);font-weight:700;transition:.25s ease;cursor:pointer
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn-ghost{background:rgba(255,255,255,.04);color:var(--text)}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#ff9b4e);color:#09111a;border:none;box-shadow:0 14px 32px rgba(255,122,26,.28)}
+
+    .menu-toggle{
+      display:none;align-items:center;justify-content:center;width:50px;height:50px;border-radius:16px;
+      border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;
+      box-shadow:var(--shadow)
+    }
+    .menu-toggle svg{width:22px;height:22px}
+    .mobile-panel{
+      display:none;overflow:hidden;max-height:0;transition:max-height .3s ease;padding:0 0 0;
+    }
+    .mobile-panel-inner{
+      display:grid;gap:12px;padding:0 0 18px;
+    }
+    .mobile-links,.mobile-actions{display:grid;gap:10px}
+    .mobile-link,.mobile-action{
+      padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#e6eefb;
+      font-weight:600
+    }
+
+    .hero{padding:34px 0 40px}
+    .hero-grid{display:grid;grid-template-columns:1.07fr .93fr;gap:28px;align-items:stretch}
+    .hero-copy,
+    .hero-visual,
+    .glass-card,
+    .showcase-card,
+    .feature-card,
+    .stat-card,
+    .service-card,
+    .testimonial,
+    .cta{
+      background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.1);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+    }
+    .hero-copy{
+      border-radius:34px;padding:38px;position:relative;overflow:hidden;min-height:660px;
+      background:
+        linear-gradient(180deg, rgba(10,25,41,.60), rgba(7,17,31,.72)),
+        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=80') center center/cover;
+    }
+    .hero-copy::after{
+      content:"";position:absolute;inset:auto -10% -40% auto;width:340px;height:340px;border-radius:50%;
+      background:radial-gradient(circle, rgba(255,122,26,.20), transparent 65%);pointer-events:none;
+    }
+    .hero-copy-inner{position:relative;z-index:1;max-width:660px}
+    .eyebrow{margin-bottom:20px}
+    h1{
+      font-family:Manrope,sans-serif;font-size:clamp(3.1rem,7vw,6.3rem);line-height:.93;letter-spacing:-.05em;
+      margin-bottom:20px;
+    }
+    h1 .outline{color:transparent;-webkit-text-stroke:1px rgba(236,243,255,.95)}
+    .lead{font-size:1.08rem;line-height:1.78;color:#d4e0f2;max-width:620px;margin-bottom:28px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+    .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .stat-card{padding:18px 18px 16px;border-radius:22px;background:rgba(8,18,33,.46)}
+    .stat-card strong{display:block;font-size:2rem;font-family:Manrope,sans-serif;line-height:1;margin-bottom:8px}
+    .stat-card span{color:var(--muted);font-size:.92rem;line-height:1.4}
+
+    .hero-visual{border-radius:34px;padding:18px;display:grid;grid-template-rows:1.2fr .8fr;gap:18px;min-height:660px}
+    .hero-main-shot{
+      position:relative;border-radius:28px;overflow:hidden;min-height:360px;
+      background:
+        linear-gradient(180deg, rgba(4,10,18,.15), rgba(4,10,18,.55)),
+        url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=80') center center/cover;
+    }
+    .floating-badge{
+      position:absolute;left:20px;top:20px;background:rgba(7,17,31,.62);border:1px solid rgba(255,255,255,.15);
+      border-radius:18px;padding:14px 16px;backdrop-filter:blur(10px);max-width:230px
+    }
+    .floating-badge b{display:block;font-size:.95rem;margin-bottom:4px}
+    .floating-badge p{font-size:.82rem;line-height:1.5;color:#d7e3f5cc}
+    .visual-bottom{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .glass-card{border-radius:24px;padding:22px}
+    .mini-title{font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-2);font-weight:700;margin-bottom:12px}
+    .route-list{display:grid;gap:14px}
+    .route{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:18px;
+      background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)
+    }
+    .route b{display:block;font-size:.98rem}
+    .route span{font-size:.84rem;color:var(--muted)}
+    .kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px}
+    .kpis div{padding:16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+    .kpis strong{display:block;font-size:1.6rem;font-family:Manrope,sans-serif}
+    .kpis span{display:block;margin-top:4px;color:var(--muted);font-size:.85rem}
+
+    .brand-strip{padding:18px 0 8px}
+    .brand-rail{
+      display:grid;grid-template-columns:repeat(5,1fr);gap:14px
+    }
+    .brand-chip{
+      min-height:76px;border-radius:22px;display:grid;place-items:center;text-align:center;padding:14px;
+      border:1px solid var(--line);background:rgba(255,255,255,.04);color:#d9e4f6;font-weight:700
+    }
+
+    section{padding:70px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
+    .section-head h2{font-family:Manrope,sans-serif;font-size:clamp(2rem,4vw,3.4rem);line-height:1;letter-spacing:-.04em}
+    .section-head p{max-width:560px;line-height:1.8;color:var(--muted)}
+
+    .showcase-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+    .showcase-card{border-radius:30px;overflow:hidden;min-height:560px;position:relative}
+    .showcase-large{
+      background:
+        linear-gradient(180deg, rgba(4,10,18,.05), rgba(4,10,18,.78)),
+        url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=80') center center/cover;
+    }
+    .showcase-overlay{position:absolute;inset:auto 24px 24px 24px}
+    .showcase-overlay h3{font-family:Manrope,sans-serif;font-size:2rem;margin-bottom:10px}
+    .showcase-overlay p{max-width:560px;line-height:1.8;color:#e6edf9cc}
+    .showcase-stack{display:grid;grid-template-rows:1fr 1fr;gap:20px}
+    .stack-top{
+      background:
+        linear-gradient(180deg, rgba(4,10,18,.05), rgba(4,10,18,.72)),
+        url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1800&q=80') center center/cover;
+    }
+    .stack-bottom{
+      background:
+        linear-gradient(180deg, rgba(4,10,18,.1), rgba(4,10,18,.74)),
+        url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1800&q=80') center center/cover;
+    }
+    .stack-card{position:relative;border-radius:30px;overflow:hidden;min-height:270px}
+    .stack-content{position:absolute;inset:auto 22px 22px 22px}
+    .stack-content h3{font-family:Manrope,sans-serif;font-size:1.6rem;margin-bottom:8px}
+    .stack-content p{color:#ecf3ffd1;line-height:1.7}
+
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service-card{padding:26px;border-radius:28px}
+    .service-icon{
+      width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin-bottom:18px;
+      background:linear-gradient(135deg,rgba(255,122,26,.22),rgba(255,209,102,.16));
+      border:1px solid rgba(255,255,255,.08);font-size:1.4rem
+    }
+    .service-card h3{font-family:Manrope,sans-serif;font-size:1.35rem;margin-bottom:10px}
+    .service-card p{line-height:1.75;color:var(--muted);margin-bottom:18px}
+    .service-link{display:inline-flex;gap:10px;align-items:center;color:#ffe4c2;font-weight:700}
+
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .feature-card{padding:24px;border-radius:26px}
+    .feature-card strong{display:block;font-family:Manrope,sans-serif;font-size:1.2rem;margin-bottom:10px}
+    .feature-card p{color:var(--muted);line-height:1.7}
+
+    .split{display:grid;grid-template-columns:.92fr 1.08fr;gap:20px;align-items:stretch}
+    .image-panel{
+      border-radius:30px;overflow:hidden;min-height:600px;position:relative;
+      background:
+        linear-gradient(180deg, rgba(4,10,18,.12), rgba(4,10,18,.76)),
+        url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=80') center center/cover;
+      border:1px solid rgba(255,255,255,.1);box-shadow:var(--shadow)
+    }
+    .image-note{position:absolute;left:22px;right:22px;bottom:22px;padding:20px;border-radius:22px;background:rgba(6,16,29,.55);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08)}
+    .image-note strong{display:block;font-family:Manrope,sans-serif;font-size:1.35rem;margin-bottom:8px}
+    .image-note p{color:#dce7f8cf;line-height:1.7}
+    .content-panel{display:grid;gap:18px}
+    .content-card{padding:28px;border-radius:28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);box-shadow:var(--shadow)}
+    .content-card h3{font-family:Manrope,sans-serif;font-size:1.45rem;margin-bottom:10px}
+    .content-card p{line-height:1.75;color:var(--muted)}
+    .list{display:grid;gap:12px;margin-top:18px}
+    .list li{list-style:none;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:#d8e4f6}
+
+    .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .testimonial{padding:28px;border-radius:28px}
+    .quote{font-size:1.02rem;line-height:1.85;color:#e8effd;margin-bottom:18px}
+    .person{display:flex;align-items:center;gap:14px}
+        .person b{display:block}
+    .person span{color:var(--muted);font-size:.92rem}
+
+    .cta{border-radius:34px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .cta h3{font-family:Manrope,sans-serif;font-size:clamp(1.8rem,4vw,3rem);line-height:1.02;letter-spacing:-.04em}
+    .cta p{color:var(--muted);line-height:1.8;max-width:620px;margin-top:10px}
+
+    footer{padding:34px 0 64px}
+    .footer-card{
+      border-radius:30px;padding:26px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+      display:grid;grid-template-columns:1.2fr .8fr .8fr .9fr;gap:22px;box-shadow:var(--shadow)
+    }
+    .footer-brand p,.footer-col li,.footer-col a{color:var(--muted);line-height:1.8}
+    .footer-col h4{font-size:.82rem;text-transform:uppercase;letter-spacing:.18em;margin-bottom:10px;color:#f5c27d}
+    .footer-col ul{list-style:none}
+    .footer-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#9eb0c7;padding-top:18px}
+
+    @media (max-width:1100px){
+      .hero-grid,.showcase-grid,.split,.footer-card{grid-template-columns:1fr}
+      .feature-grid{grid-template-columns:repeat(2,1fr)}
+      .services-grid,.testimonial-grid{grid-template-columns:repeat(2,1fr)}
+      .brand-rail{grid-template-columns:repeat(3,1fr)}
+      .hero-copy,.hero-visual{min-height:auto}
+      .hero-copy{min-height:620px}
+    }
+    @media (max-width:900px){
+      section{padding:56px 0}
+      .nav{min-height:74px;gap:14px;flex-wrap:nowrap}
+      .nav-links,.nav-actions{display:none}
+      .menu-toggle,.mobile-panel{display:block}
+      .hero{padding:18px 0 24px}
+      .hero-grid{gap:18px}
+      .hero-copy,.hero-visual,.showcase-card,.stack-card,.image-panel,.cta,.footer-card,.service-card,.feature-card,.testimonial,.content-card,.glass-card,.stat-card{border-radius:24px}
+      .hero-copy{padding:24px 22px;min-height:auto;background-position:center}
+      .hero-copy-inner{max-width:none}
+      .lead{font-size:1rem;line-height:1.7}
+      .hero-actions{display:grid;grid-template-columns:1fr;gap:12px}
+      .hero-actions .btn,.cta .btn{width:100%}
+      .hero-stats,.visual-bottom,.brand-rail{grid-template-columns:1fr}
+      .hero-visual{padding:14px;min-height:auto;grid-template-rows:auto auto}
+      .hero-main-shot{min-height:300px;background-position:center}
+      .floating-badge{left:14px;right:14px;top:14px;max-width:none;padding:12px 14px}
+      .glass-card{padding:18px}
+      .route{padding:13px 14px}
+      .section-head{align-items:start;flex-direction:column;margin-bottom:22px}
+      .services-grid,.feature-grid,.testimonial-grid,.footer-card{grid-template-columns:1fr}
+      .showcase-stack{grid-template-rows:none}
+      .showcase-card{min-height:360px}
+      .stack-card{min-height:240px}
+      .image-panel{min-height:400px;background-position:center}
+      .content-panel{gap:14px}
+      .content-card{padding:22px}
+      .cta{padding:24px;align-items:flex-start;flex-direction:column}
+      .footer-bottom{flex-direction:column;padding-top:14px}
+      h1{font-size:clamp(2.45rem,12vw,4.3rem);line-height:.95}
+      .section-head h2{font-size:clamp(1.85rem,7vw,2.7rem)}
+    }
+    @media (max-width:560px){
+      .container{width:min(calc(100% - 18px), var(--max))}
+      .site-header{background:rgba(7,17,31,.86)}
+      .brand-mark{width:40px;height:40px;border-radius:13px}
+      .brand span{font-size:1rem}
+      .brand small{font-size:.66rem}
+      .pill{padding:9px 12px;font-size:11px;letter-spacing:.14em}
+      .hero-copy{padding:20px 18px}
+      .hero-main-shot{min-height:250px}
+      .floating-badge b{font-size:.9rem}
+      .floating-badge p{font-size:.78rem}
+      .hero-stats{gap:10px}
+      .stat-card{padding:16px 14px}
+      .stat-card strong{font-size:1.7rem}
+      .mini-title{font-size:.74rem}
+      .route b{font-size:.92rem}
+      .route strong{font-size:.92rem}
+      .kpis{gap:10px}
+      .kpis div{padding:14px}
+      .showcase-card{min-height:300px}
+      .showcase-overlay,.stack-content{inset:auto 16px 16px 16px}
+      .showcase-overlay h3{font-size:1.5rem}
+      .stack-content h3{font-size:1.28rem}
+      .service-card,.feature-card,.testimonial,.content-card{padding:20px}
+      .image-note{left:14px;right:14px;bottom:14px;padding:16px}
+      .cta h3{font-size:clamp(1.6rem,8vw,2.3rem)}
+      .footer-card{padding:20px}
+    }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Nexus Freight home">
+        <div class="brand-mark">N</div>
+        <div>
+          <span>Nexus Freight</span>
+          <small>Global Logistics</small>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#network">Network</a></li>
+        <li><a href="#operations">Operations</a></li>
+        <li><a href="#proof">Results</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="#proof">Track Freight</a>
+        <a class="btn btn-primary" href="#contact">Get a Quote</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16"></path>
+          <path d="M4 12h16"></path>
+          <path d="M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="container mobile-panel" id="mobile-menu">
+      <div class="mobile-panel-inner">
+        <div class="mobile-links">
+          <a class="mobile-link" href="#services">Services</a>
+          <a class="mobile-link" href="#network">Network</a>
+          <a class="mobile-link" href="#operations">Operations</a>
+          <a class="mobile-link" href="#proof">Results</a>
+          <a class="mobile-link" href="#contact">Contact</a>
+        </div>
+        <div class="mobile-actions">
+          <a class="mobile-action btn btn-ghost" href="#proof">Track Freight</a>
+          <a class="mobile-action btn btn-primary" href="#contact">Get a Quote</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-copy-inner">
+            <div class="eyebrow pill"><span class="dot"></span> Global freight solutions</div>
+            <h1>Move cargo with <span class="outline">speed, control</span> and confidence.</h1>
+            <p class="lead">From urgent air cargo to complex sea freight and final-mile delivery, Nexus Freight helps businesses move goods with speed, visibility, and dependable handling across key trade routes.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">Request Pricing</a>
+              <a class="btn btn-ghost" href="#services">Explore Services</a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-card">
+                <strong>180+</strong>
+                <span>Countries connected through reliable carrier and customs partners.</span>
+              </div>
+              <div class="stat-card">
+                <strong>99.7%</strong>
+                <span>On-time performance for managed enterprise shipments.</span>
+              </div>
+              <div class="stat-card">
+                <strong>24/7</strong>
+                <span>Operations visibility across air, sea, road, and warehouse flow.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-main-shot">
+            <div class="floating-badge">
+              <b>High value shipments handled better</b>
+              <p>Luxury electronics, industrial equipment, temperature-sensitive goods, and urgent enterprise cargo.</p>
+            </div>
+          </div>
+          <div class="visual-bottom">
+            <div class="glass-card">
+              <div class="mini-title">Popular corridors</div>
+              <div class="route-list">
+                <div class="route"><div><b>Lagos → London</b><span>Express air & customs</span></div><strong>48h</strong></div>
+                <div class="route"><div><b>Shanghai → Rotterdam</b><span>Ocean FCL / LCL</span></div><strong>14d</strong></div>
+                <div class="route"><div><b>Dubai → Nairobi</b><span>Priority freight</span></div><strong>72h</strong></div>
+              </div>
+            </div>
+            <div class="glass-card">
+              <div class="mini-title">Performance</div>
+              <div class="kpis">
+                <div><strong>3.4M</strong><span>Annual freight movements</span></div>
+                <div><strong>42</strong><span>Warehouse hubs</span></div>
+                <div><strong>500+</strong><span>Airport connections</span></div>
+                <div><strong>3,400</strong><span>Carrier partners</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-strip">
+      <div class="container brand-rail">
+        <div class="brand-chip">Enterprise<br>Manufacturing</div>
+        <div class="brand-chip">Retail &<br>E-commerce</div>
+        <div class="brand-chip">Pharma &<br>Cold Chain</div>
+        <div class="brand-chip">Automotive<br>Supply</div>
+        <div class="brand-chip">Oil, Energy &<br>Industrial Cargo</div>
+      </div>
+    </section>
+
+    <section id="network">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="pill"><span class="dot"></span> Global network</div>
+            <h2 style="margin-top:14px">Built for global trade and reliable delivery.</h2>
+          </div>
+          <p>Air, sea, road, and warehouse operations work together to help importers, exporters, retailers, and industrial clients move cargo with fewer delays and better control.</p>
+        </div>
+        <div class="showcase-grid">
+          <div class="showcase-card showcase-large">
+            <div class="showcase-overlay">
+              <h3>Global ocean and port coverage</h3>
+              <p>Container shipping support for planned international movement, port coordination, and reliable cargo flow.</p>
+            </div>
+          </div>
+          <div class="showcase-stack">
+            <div class="showcase-card stack-card stack-top">
+              <div class="stack-content">
+                <h3>Warehouse and fulfillment support</h3>
+                <p>Secure storage, inventory handling, and distribution support for fast-moving business operations.</p>
+              </div>
+            </div>
+            <div class="showcase-card stack-card stack-bottom">
+              <div class="stack-content">
+                <h3>Road freight and last-mile delivery</h3>
+                <p>Regional haulage and final delivery support designed for dependable handover and clear movement updates.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="pill"><span class="dot"></span> Core solutions</div>
+            <h2 style="margin-top:14px">Services built for modern supply chains</h2>
+          </div>
+          <p>Flexible logistics support across key freight modes and delivery needs.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">✈️</div>
+            <h3>Air Freight</h3>
+            <p>Priority and economy air cargo for urgent business shipments, sensitive equipment, and time-critical international delivery.</p>
+            <a class="service-link" href="#contact">Book air movement →</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🚢</div>
+            <h3>Ocean Freight</h3>
+            <p>FCL and LCL shipping with route planning, port coordination, document handling, and global trade lane coverage.</p>
+            <a class="service-link" href="#contact">Plan sea freight →</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🚚</div>
+            <h3>Road Transport</h3>
+            <p>Reliable regional haulage, bonded transport, and scheduled last-mile delivery with stronger tracking visibility.</p>
+            <a class="service-link" href="#contact">Move by road →</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">🏬</div>
+            <h3>Warehousing</h3>
+            <p>Smart storage, inventory support, fulfillment flow, and scalable distribution for growing brands and industrial clients.</p>
+            <a class="service-link" href="#contact">Store inventory →</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">📄</div>
+            <h3>Customs & Compliance</h3>
+            <p>Clearance support, import and export documentation, tariff coordination, and reduced customs friction at scale.</p>
+            <a class="service-link" href="#contact">Clear faster →</a>
+          </article>
+          <article class="service-card">
+            <div class="service-icon">❄️</div>
+            <h3>Cold Chain</h3>
+            <p>Temperature-controlled logistics for pharma, food, perishables, and specialized products that need protected handling.</p>
+            <a class="service-link" href="#contact">Protect cargo →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="feature-grid">
+          <div class="feature-card">
+            <strong>Dedicated account handling</strong>
+            <p>A single point of contact for clearer communication, faster decisions, and smoother shipment handling.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Live operational visibility</strong>
+            <p>Shipment milestones and movement updates help clients stay informed from pickup to delivery.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Scalable multi-country delivery</strong>
+            <p>Support for regional distribution and international movement across multiple trade lanes.</p>
+          </div>
+          <div class="feature-card">
+            <strong>Reliable execution</strong>
+            <p>Handled with planning, coordination, and attention to timing, documentation, and delivery quality.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="operations">
+      <div class="container split">
+        <div class="image-panel">
+          <div class="image-note">
+            <strong>Reliable operations from origin to delivery</strong>
+            <p>Freight planning, cargo handling, customs coordination, and delivery management work together to keep shipments moving.</p>
+          </div>
+        </div>
+        <div class="content-panel">
+          <div class="content-card">
+            <div class="pill"><span class="dot"></span> How it works</div>
+            <h3 style="margin-top:14px">Simple process. Clear delivery flow.</h3>
+            <p>A straightforward process helps businesses understand how cargo moves from booking to final handover.</p>
+            <ul class="list">
+              <li><strong>1.</strong> Quote and route planning for the right mode, timing, and budget.</li>
+              <li><strong>2.</strong> Pickup, cargo inspection, and handling at origin.</li>
+              <li><strong>3.</strong> Live movement updates across transit and handover points.</li>
+              <li><strong>4.</strong> Customs support, arrival coordination, and final delivery.</li>
+            </ul>
+          </div>
+          <div class="content-card">
+            <h3>Why businesses choose Nexus Freight</h3>
+            <p>Businesses choose Nexus Freight for responsive communication, broad mode coverage, dependable handling, and support across complex shipping requirements.</p>
+          </div>
+          <div class="content-card">
+            <h3>Support for growing logistics needs</h3>
+            <p>Whether the need is urgent delivery, recurring import cycles, warehouse support, or final-mile distribution, the team can adapt around business goals and cargo requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="pill"><span class="dot"></span> Industry focus</div>
+            <h2 style="margin-top:14px">Industries we support</h2>
+          </div>
+          <p>Logistics support can be tailored to different cargo types, delivery priorities, and operational demands.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <p class="quote">Industrial and project cargo support for equipment, machinery, energy components, and scheduled supply movement.</p>
+            <div class="person">
+              <div><b>Industrial & Energy</b><span>Heavy cargo and planned delivery support</span></div>
+            </div>
+          </article>
+          <article class="testimonial">
+            <p class="quote">Retail, e-commerce, and distribution support for inventory movement, warehousing, fulfillment, and last-mile coordination.</p>
+            <div class="person">
+              <div><b>Retail & Distribution</b><span>Fast-moving goods and fulfillment support</span></div>
+            </div>
+          </article>
+          <article class="testimonial">
+            <p class="quote">Sensitive cargo support for pharma, food, perishables, and temperature-controlled shipments that need careful handling.</p>
+            <div class="person">
+              <div><b>Pharma & Cold Chain</b><span>Protected handling for sensitive goods</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <div class="pill"><span class="dot"></span> Get started</div>
+            <h3 style="margin-top:14px">Ready to move your next shipment?</h3>
+            <p>Speak with the team about your route, cargo type, delivery timing, and handling requirements.</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="mailto:ops@nexusfreight.com">Launch Inquiry</a>
+            <a class="btn btn-ghost" href="#top">Back to Top</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-card">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Nexus Freight home">
+          <div class="brand-mark">N</div>
+          <div>
+            <span>Nexus Freight</span>
+            <small>Global Logistics</small>
+          </div>
+        </a>
+        <p style="margin-top:14px">Air, sea, road, warehouse, and customs support for businesses that need dependable cargo movement.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li>Air Freight</li>
+          <li>Ocean Freight</li>
+          <li>Road Transport</li>
+          <li>Warehousing</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li>About</li>
+          <li>Network</li>
+          <li>Industries</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+18006398700">+1 (800) 639-8700</a></li>
+          <li><a href="mailto:ops@nexusfreight.com">ops@nexusfreight.com</a></li>
+          <li>24/7 Freight Desk</li>
+          <li>Global Ops Support</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Nexus Freight Global. All rights reserved.</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const panel = document.querySelector('.mobile-panel');
+    const mobileLinks = document.querySelectorAll('.mobile-panel a');
+
+    if (toggle && panel) {
+      const closeMenu = () => {
+        panel.style.maxHeight = '0px';
+        toggle.setAttribute('aria-expanded', 'false');
+      };
+      const openMenu = () => {
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+        toggle.setAttribute('aria-expanded', 'true');
+      };
+      toggle.addEventListener('click', () => {
+        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+        isOpen ? closeMenu() : openMenu();
+      });
+      mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 900) {
+          panel.style.maxHeight = '';
+          toggle.setAttribute('aria-expanded', 'false');
+        } else if (toggle.getAttribute('aria-expanded') === 'true') {
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
